@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+    <!-- left sidebas -->
+     <!-- load the sidebar-->
+
+    {% include 'dashboard/sidebar.html' %}
+    <!-- right side content -->
+<!-- table -->
+    <div class="col-md-9">
+         <span>logged in as <b>{{user}}</b></span>
+        <div class="row">
+           
+            <div class="cal">
+                <div class="card border-default mb-3">
+                    <div class="card-header text-center text-uppercase font-weight-bold"> All Categories </div>
+                    <div class="cord-body text-dark">
+                        <h3 class="card-title text-center" >{{categoty_count}}</h3>
+
+
+                    </div>
+                </div>
+                
+            </div>
+
+            <div class="cal">
+                <div class="card border-default mb-3">
+                    <div class="card-header text-center text-uppercase font-weight-bold"> All Posts </div>
+                    <div class="cord-body text-dark">
+                        <h3 class="card-title text-center" >{{blogs_count}}</h3>
+
+
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+{% endblock %}
+
