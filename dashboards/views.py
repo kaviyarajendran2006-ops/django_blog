@@ -1,6 +1,6 @@
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib.auth.decorators import login_required
-from .forms import AddUserForm, BlogPostForm, CategoryForm
+from .forms import AddUserForm, BlogPostForm, CategoryForm,EditUserForm
 from blogs.models import Category,Blog
 from django.template.defaultfilters import slugify
 from django.contrib.auth.models import User
@@ -137,8 +137,26 @@ def add_user(request):
     return render(request, 'dashboard/add_user.html', context)
 
 
+def edit_user(request,pk):
+    user = get_object_or_404(User,pk=pk)
+    if request.method == 'POST':
+        form = EditUserForm(request.POST,instance=user)
+        if form.is_valid():
+            form.save()
+            return redirect('users')
+    form =EditUserForm(instance= user)
+
+    context ={
+        'form':form,
+    }
+
+    return render(request,'dashboard/edit_user.html',context)
 
 
+def delete_user(request,pk):
+    user = get_object_or_404(User,pk=pk)
+    user.delete()
+    return redirect('users')
 
 
 
