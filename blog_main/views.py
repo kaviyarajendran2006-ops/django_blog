@@ -37,10 +37,10 @@ def register(request):
         else:
             print(form.errors)
         
-    else:
+    else: 
         form = RegistrationForm()
     context={
-        'form':form,
+        'form':form,  
     }
     return render(request,'register.html',context)
 
@@ -63,6 +63,7 @@ def register(request):
 '''
 
 
+
 def login(request):
     if request.method == 'POST':
         form = AuthenticationForm(request, request.POST)
@@ -70,10 +71,11 @@ def login(request):
             username = form.cleaned_data['username']
             password = form.cleaned_data['password']
 
-            user = auth.authenticate(username=username,  password=password)
+            user = auth.authenticate(username=username,  password=password) # this line is like data DB query
             if user is not None:
                 auth.login(request, user)
                 return redirect('dashboard')
+            
             
     form = AuthenticationForm()
     context = {
